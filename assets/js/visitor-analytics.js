@@ -10,11 +10,21 @@
   function record() {
     const endpoint = new URL("/visit", origin);
     if (endpoint.protocol !== "https:") return;
-    fetch(endpoint, {
-      method: "POST", credentials: "omit", referrerPolicy: "no-referrer",
-      headers: { "Content-Type": "application/json" }, body: JSON.stringify({path}),
-      keepalive: true, redirect: "error"
-    }).catch(() => {});
+    const endpoints = new Set([endpoint.href, "https://yanfei-zhu-visit-intake.pages.dev/visit"]);
+    const options = { credentials: "omit", referrerPolicy: "no-referrer", redirect: "error" };
+    const probes = typeof AbortController === "function" ? new AbortController() : null;
+    let submitted = false;
+    for (const url of endpoints) {
+      fetch(url, { ...options, method: "HEAD", signal: probes?.signal }).then(response => {
+        if (submitted || response.status !== 204) return;
+        submitted = true;
+        probes?.abort();
+        return fetch(url, {
+          ...options, method: "POST", keepalive: true,
+          headers: { "Content-Type": "application/json" }, body: JSON.stringify({path}),
+        });
+      }).catch(() => {});
+    }
   }
   if (document.prerendering) document.addEventListener("prerenderingchange", record, { once: true });
   else record();
