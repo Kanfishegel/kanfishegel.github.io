@@ -1,0 +1,10 @@
+{% if site.visitor_analytics_origin and site.visitor_analytics_origin != empty %}
+<div id="visit-preference" data-origin="{{ site.visitor_analytics_origin | escape }}">
+  <p>Site analytics use Cloudflare to record your IP address, visit time and page in my private GitHub repository. I count distinct IP addresses to estimate readership.</p>
+  <div data-controls hidden>
+    <button type="button" data-toggle>Turn analytics off in this browser</button>
+    <span role="status" aria-live="polite"></span>
+  </div>
+</div>
+<script src="{{ '/assets/js/visitor-analytics.js' | relative_url }}" defer></script>
+{% endif %}
