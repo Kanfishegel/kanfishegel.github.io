@@ -1,4 +1,3 @@
 {% if site.visitor_analytics_origin and site.visitor_analytics_origin != empty %}
-<p>Site analytics use Cloudflare to record your IP address, visit time and page in my private GitHub repository. I count distinct IP addresses to estimate readership.</p>
 <script src="{{ '/assets/js/visitor-analytics.js' | relative_url }}" data-origin="{{ site.visitor_analytics_origin | escape }}" defer></script>
 {% endif %}
